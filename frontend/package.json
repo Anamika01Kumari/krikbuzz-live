@@ -1,0 +1,24 @@
+{
+  "name": "krikbuzz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc && node build.mjs",
+    "preview": "node preview.mjs", "dev": "node dev.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.4",
+    "axios": "1.13.2",
+    "lucide-react": "0.428.0",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7"
+  }
+}
+
+
+

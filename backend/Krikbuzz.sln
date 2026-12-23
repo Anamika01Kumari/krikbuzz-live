@@ -1,0 +1,45 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Krikbuzz.Domain", "Krikbuzz.Domain\Krikbuzz.Domain.csproj", "{10203040-aaaa-bbbb-cccc-123456789000}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Krikbuzz.Application", "Krikbuzz.Application\Krikbuzz.Application.csproj", "{10203040-aaaa-bbbb-cccc-123456789001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Krikbuzz.Infrastructure", "Krikbuzz.Infrastructure\Krikbuzz.Infrastructure.csproj", "{10203040-aaaa-bbbb-cccc-123456789002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Krikbuzz.Api", "Krikbuzz.Api\Krikbuzz.Api.csproj", "{10203040-aaaa-bbbb-cccc-123456789003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Krikbuzz.UnitTests", "..\tests\Krikbuzz.UnitTests\Krikbuzz.UnitTests.csproj", "{10203040-aaaa-bbbb-cccc-123456789004}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Krikbuzz.IntegrationTests", "..\tests\Krikbuzz.IntegrationTests\Krikbuzz.IntegrationTests.csproj", "{10203040-aaaa-bbbb-cccc-123456789005}"
+EndProject
+Global
+ GlobalSection(SolutionConfigurationPlatforms) = preSolution
+ Debug|Any CPU = Debug|Any CPU
+ Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+ GlobalSection(ProjectConfigurationPlatforms) = postSolution
+ {10203040-aaaa-bbbb-cccc-123456789000}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789000}.Release|Any CPU.ActiveCfg = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789000}.Debug|Any CPU.Build.0 = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789000}.Release|Any CPU.Build.0 = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789001}.Release|Any CPU.Build.0 = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789002}.Release|Any CPU.Build.0 = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789003}.Release|Any CPU.Build.0 = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789004}.Release|Any CPU.Build.0 = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+ {10203040-aaaa-bbbb-cccc-123456789005}.Release|Any CPU.Build.0 = Release|Any CPU
+ EndGlobalSection
+EndGlobal

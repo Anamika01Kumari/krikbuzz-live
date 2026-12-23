@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "Krikbuzz Live",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "api",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "endpoint",
+      "value": ""
+    },
+    {
+      "key": "auth",
+      "value": ""
+    },
+    {
+      "key": "p256dh",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "health",
+      "request": {
+        "url": "{{api}}/health",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": []
+    },
+    {
+      "name": "auth/signup",
+      "request": {
+        "url": "{{api}}/auth/signup",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\",\"name\":\"Tester\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set('token',pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "auth/login",
+      "request": {
+        "url": "{{api}}/auth/login",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set('token',pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "matches",
+      "request": {
+        "url": "{{api}}/matches",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/balls?since=0",
+      "request": {
+        "url": "{{api}}/matches/demo/balls?since=0",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/snapshot",
+      "request": {
+        "url": "{{api}}/matches/demo/snapshot",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/leaderboard",
+      "request": {
+        "url": "{{api}}/matches/demo/leaderboard",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/chat",
+      "request": {
+        "url": "{{api}}/matches/demo/chat",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/predictions",
+      "request": {
+        "url": "{{api}}/matches/demo/predictions",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"innings\":1,\"over\":2,\"bucket\":\"6-10\"}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/chat",
+      "request": {
+        "url": "{{api}}/matches/demo/chat",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\":\"Amazing match!\"}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/ask",
+      "request": {
+        "url": "{{api}}/matches/demo/ask",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"question\":\"Who is the top scorer?\"}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/simulate",
+      "request": {
+        "url": "{{api}}/matches/demo/simulate",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": []
+    },
+    {
+      "name": "matches/demo/push",
+      "request": {
+        "url": "{{api}}/matches/demo/push",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"endpoint\":\"{{endpoint}}\",\"keys\":{\"auth\":\"{{auth}}\",\"p256dh\":\"{{p256dh}}\"},\"disable\":false}"
+        }
+      },
+      "event": []
+    }
+  ]
+}

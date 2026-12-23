@@ -1,0 +1,63 @@
+x-api: &api
+  build: ./backend
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    MYSQL_ROOT_PASSWORD: ""
+    MYSQL_PASSWORD: ""
+    ConnectionStrings__DefaultConnection: "Server=mysql;Database=krikbuzz_live;User=krik;Password=${MYSQL_PASSWORD:?Set MYSQL_PASSWORD};Pooling=true"
+    Redis__ConnectionString: redis:6379
+    Redis__Enabled: "true"
+  healthcheck:
+    test: ["CMD","curl","-f","http://localhost:5000/api/health"]
+    interval: 5s
+    retries: 24
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: krikbuzz_live
+      MYSQL_USER: krik
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL","mysql -ukrik -p$$MYSQL_PASSWORD krikbuzz_live -e 'SELECT 1'"]
+      interval: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      retries: 20
+  api:
+    <<: *api
+    ports: ["127.0.0.1:5000:5000"]
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  replica:
+    <<: *api
+    profiles: [scale]
+    ports: ["127.0.0.1:5001:5000"]
+    depends_on:
+      api: {condition: service_healthy}
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_VAPID_PUBLIC_KEY: ${Push__PublicKey:-}
+    ports: ["127.0.0.1:5173:80"]
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-q","--spider","http://127.0.0.1/"]
+      interval: 10s
+      retries: 6
+volumes:
+  data:
