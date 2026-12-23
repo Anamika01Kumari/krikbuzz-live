@@ -1,3 +1,20 @@
+## Final local regression | 23 December 2026
+
+The final Playwright run passed 8/8 in 22.5 seconds, including the mobile journey in 7.6 seconds and simulated wake, cache and socket recovery in 7.1 seconds. This supersedes the earlier local browser totals. Gemini 3.5 Flash-Lite exhausted its daily quota. A temporary local override to gemini-3.1-flash-lite passed genuine moderation, grounded score, commentary, chat history, broadcast and rate-limit checks. Earlier Ask AI attempts timed out. The original model was restored. Production AI availability remains dependent on the configured model and quota.
+
+Backend build passed with zero errors and warnings. Frontend build passed. Unit 18/18, scripted integration 6/6 and Node 7/7 passed. All 50 clients received 11 deliveries each with zero gaps, duplicates or ordering errors.
+
+## Free-tier startup and recovery | 23 December 2026
+
+Local branch perf/free-tier-recovery. These results supersede the older browser totals for this change. No deployment was made.
+
+- The frontend starts a health request alongside IndexedDB restoration. A score skeleton and server wake message cover first use. A restored score shows CACHED and the last delivery time until the socket heartbeat confirms synchronization. Reconnect uses a fresh snapshot and resumes from its sequence. Chat and rankings load independently. Retries back off from 500 ms to 15 seconds, stop offline and resume on the online event. No keep-alive job was added.
+- Two read-only Render health requests returned HTTP 200 in 917 ms and 606 ms. The initial instance state was unknown. A production cold start was not confirmed. A fresh local integration host took 2245.6 ms from fixture initialization through first health response, then 9.6 ms and 7.2 ms warm. This includes migration checks and local MySQL. The fixture replaces AI and omits commentary and alert workers. These timings cannot predict Render wake or TiDB latency.
+- Startup review found no verified unnecessary backend wait. Migrations, required initialization, simulation, API, schema and hosting settings remain unchanged. Free-tier wake time and intermittent Gemini availability can still delay service.
+- Debug solution build passed with 0 errors and 0 warnings. Frontend TypeScript and Vite production build passed (1,613 modules). Unit tests passed 18/18 and integration tests passed 6/6.
+- Playwright passed 7/8. The new recovery case passed in 7.8 seconds with simulated delayed health failures, serialized retries, cached reload, forced socket closure and automatic return to LIVE using the local API. Offline recovery and five responsive checks passed. The mobile journey failed at chat and failed again on isolated retry with HTTP 503 MODERATION_UNAVAILABLE instead of 200. The underlying provider cause was not established. No assertion or moderation behavior changed.
+- Changed frontend/src/App.tsx and frontend/src/services/live.ts, added tests/e2e/recovery.spec.ts and updated both reports.
+
 ## Combined verification | 23 December 2026
 
 | Check | Latest evidence |

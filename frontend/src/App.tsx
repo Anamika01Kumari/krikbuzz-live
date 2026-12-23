@@ -1,4 +1,4 @@
-﻿import {useEffect,useState,useRef,FormEvent} from 'react'
+import {useEffect,useState,useRef,FormEvent} from 'react'
 import {Link,NavLink,useLocation,useNavigate} from 'react-router-dom'
 import {Moon,Sun,Radio,MessagesSquare,Mic,Sparkles,Trophy,Target,House,Bell,ArrowUpRight,UserCircle} from 'lucide-react'
 import {api,match,useLive,Ball,Line} from './services/live'
@@ -93,7 +93,16 @@ export default function App(){
  if(path==='admin')return <section className="box"><h1>Simulation · demo</h1><button disabled={!!busy} onClick={()=>send('simulate',{})}>Generate delivery</button></section>
  if(!['home','offline',...tabs.map(x=>x.toLowerCase())].includes(path))return <h1>404 · Page not found</h1>
  const b=data?.balls.at(-1)
- if(!b||!data)return <section className="box animate-pulse">{status} · Waiting for the first delivery</section>
+ const connection=status==='Offline'?'Offline · Waiting for a connection':status==='Synchronizing'?'Synchronizing live scores':'Waking up the match server…'
+ if(!b||!data)return <>
+ <div className="heading"><h1>Match centre</h1></div>
+ <section className="hero" role="status">
+ <h2>{connection}</h2>
+ <p>Scores will appear automatically when connected.</p>
+ <div aria-hidden="true" className="mt-6 space-y-4 motion-safe:animate-pulse">
+ {[1,2].map(n=><div key={n} className="flex justify-between"><div className="h-6 w-1/3 rounded bg-white/20"/><div className="h-6 w-1/4 rounded bg-white/20"/></div>)}
+ <div className="h-3 w-2/3 rounded bg-white/20"/>
+ </div></section></>
  const c=b.score,first=data.balls.slice().reverse().find(x=>x.innings===1),home=path==='home',live=status==='Live'&&path!=='offline'
  const chosen=[...data.mine,picked].find(x=>x?.sessionId===b.session&&x.innings===b.innings&&x.over===c.next)
  const prediction=<section className="box"><h2><Target/>Predict the over</h2>
@@ -112,7 +121,7 @@ export default function App(){
  const scorecard=<>{[first,b.innings===2?b:null].map(x=>x&&<Stats full ball={x} key={x.innings}/> )}{data.summaries.map(s=><section className="box" key={s.sessionId+'-'+s.number}><h2>Match {s.sessionId} · Innings {s.number} summary</h2>{s.text}</section>)}</>
  const panels:Record<string,React.ReactNode>={scorecard,offline:scorecard,commentary,predict:prediction,leaderboard,chat:fan,ai}
  return <>
- <div className="heading"><h1>{home?'Live matches':'Match centre'}</h1><span>{live?'● Live feed':status+' · Last update '+new Date(b.createdAt).toLocaleTimeString()}</span></div>
+ <div className="heading"><h1>{home?'Live matches':'Match centre'}</h1><span>{live?'● Live feed':(path==='offline'?'Cached':connection)+' · Last update '+new Date(b.createdAt).toLocaleTimeString()}</span></div>
  <div className="gridview"><div>
  <article className="hero"><div className="flex justify-between"><span role="status" className="tag">{live?<><i/> LIVE</>:'CACHED'}</span>T20 &nbsp; / &nbsp; MATCH {b.session} &nbsp; / &nbsp; INNINGS {b.innings}</div>
  {teams.map((t,i)=><div key={t} className={'team '+(b.innings===i+1?'active':'')}><span className={'crest c'+i}>{i?'AUS':'IND'}</span>{t}<strong>{i===1&&!c.target?'Yet to bat':<>{(i?c:first?.score)?.runs}/{(i?c:first?.score)?.wickets} <em>({(i?c:first?.score)?.overs})</em></>}</strong></div>)}

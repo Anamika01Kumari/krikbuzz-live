@@ -2,7 +2,14 @@
 
 A simulated India versus Australia T20 match centre for the AccioJob assessment. Fans follow a continuous fixture, predict the next over, join moderated chat and query verified innings data. A single public demo ID spans multiple stored sessions.
 
-**Combined verification** — Clean backend build, 18/18 unit tests, 6/6 integration tests and 7/7 Playwright tests across runs. The 50-client WebSocket test and separate live Gemini checks passed. Gemini availability varied. See the [latest audit](FINAL_AUDIT_REPORT.md), [assessment matrix](docs/REQUIREMENTS.md) and [deployment guide](docs/DEPLOYMENT.md).
+## Production
+
+- Open the live app at <https://krikbuzz-live-self.vercel.app>.
+- The API runs at <https://krikbuzz-live-api-9a8g.onrender.com>. Check readiness at <https://krikbuzz-live-api-9a8g.onrender.com/api/health>.
+
+After inactivity, the server may take time to wake. A cached score shows the last update until the live feed reconnects automatically.
+
+**Combined verification** — Clean backend build, 18/18 unit tests, 6/6 integration tests and 8/8 Playwright tests locally with Gemini 3.1 Flash-Lite. The 50-client WebSocket test and separate live Gemini checks passed. Gemini availability varied. See the [latest audit](FINAL_AUDIT_REPORT.md), [assessment matrix](docs/REQUIREMENTS.md) and [deployment guide](docs/DEPLOYMENT.md).
 
 ## Start with Docker
 
